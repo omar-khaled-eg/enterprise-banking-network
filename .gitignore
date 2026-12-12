@@ -1,0 +1,18 @@
+# Packet Tracer local artifacts
+*.pkt.bak
+*.pkt~
+*.pka.bak
+*.xml.bak
+pt-backup/
+
+# Editors and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+
+# Python (helper scripts)
+__pycache__/
+*.pyc
