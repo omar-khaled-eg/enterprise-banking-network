@@ -6,15 +6,11 @@ two serial WAN links. The design covers VLAN segmentation, gateway redundancy,
 multi-area OSPF with authentication, a redistributed EIGRP backup path, DHCP,
 DNS and access control.
 
-![Network topology](img/topology.png)
-
 ## Contents
 
 | Path | Description |
 | --- | --- |
-| `bank-network-complete.pkt` | The Packet Tracer topology (saved with Packet Tracer 9.0.1) |
 | `configs/` | Running configuration of each device, one file per device |
-| `img/topology.png`, `img/topology.svg` | Topology diagram generated from the device configurations |
 | `README.md` | This document |
 
 ## Design overview
@@ -139,8 +135,9 @@ Servers and management addresses:
 
 ## How to run
 
-1. Install Cisco Packet Tracer 9.0.1 or later (the file was saved by 9.0.1).
-2. Open `bank-network-complete.pkt`.
+1. Install Cisco Packet Tracer 9.0.1 or later.
+2. Build the topology from the tables above, then apply the running
+   configuration in `configs/` to each device.
 3. Wait for STP and OSPF convergence; the serial links come up immediately and
    the HSRP groups settle once both HQ routers are up.
 4. Open a PC in a user VLAN, set it to DHCP, and check the address it receives.
@@ -167,16 +164,15 @@ by rule against the traffic flows the design is meant to permit and deny.
 
 The topology has **not** been run end to end in Packet Tracer for this
 publication, so no convergence, failover or throughput results are claimed.
-The checklist above is what to look at when you open the file.
+The checklist above is what to look at once the lab is built.
 
 ## Notes
 
 - **Credentials.** The text configs in `configs/` have the enable secret, the
   local user secret and the OSPF MD5 key replaced with the placeholders
-  `<LAB-PASSWORD>` and `<LAB-OSPF-KEY>`. The saved topology file still contains
-  the simple test credentials it was built with. They exist so the lab can be
-  opened and poked at locally; treat them as lab-only and change them before
-  using any of this configuration anywhere real.
+  `<LAB-PASSWORD>` and `<LAB-OSPF-KEY>`. Replace the placeholders with your own
+  values; treat this configuration as lab-only and change any credential before
+  using it anywhere real.
 - **VLAN 30.** `EG-R1` is configured with priority 10 on the VLAN 30 HSRP group,
   so `EG-R2` is the active gateway for HR and `EG-R1` is the standby.
 - **OSPF adjacencies.** Both HQ routers keep their LAN subinterfaces passive,
